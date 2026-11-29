@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@media print {
+  /* Hide everything in the app */
+  body * {
+    visibility: hidden;
+  }
+
+  @media print {
+  /* Prevent CSS Grid/Flexbox items from splitting across pages */
+  .cv-item, 
+  .cv-section,
+  section > div {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+
+  /* Show only the CV preview and its children */
+  #cv-preview,
+  #cv-preview * {
+    visibility: visible;
+  }
+
+  /* Take the CV out of the flex layout and position it at top-left of page */
+  #cv-preview {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 15mm 15mm !important;
+    box-shadow: none !important;
+    background: white !important;
+    z-index: 99999;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  .cv-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+@media print {
+  /* Hide scrollbars in print */
+  ::-webkit-scrollbar { display: none; }
+  
+  /* Force the CV to break exactly at the margins */
+  .cv-page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+}
+
+/* CSS class used during PDF capture */
+.pdf-capture-mode {
+  /* 210mm width - 24mm margins = 186mm */
+  width: 186mm !important; 
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.pdf-capture-mode .cv-item {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
