@@ -57,7 +57,7 @@ export default function BuilderPage() {
 
   // Set page title
   useEffect(() => {
-    document.title = 'CV Builder | Gadhub';
+    document.title = 'Smart CV | Build a CV that gets you hired';
   }, []);
 
   const [data, setData] = useState<CVData>(() => loadSaved().data);
